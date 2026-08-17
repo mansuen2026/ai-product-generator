@@ -31,3 +31,14 @@ Do not claim tests, runtime behavior, persistence, external-provider behavior, o
 - Preserve unrelated user changes.
 - Prefer scoped branches and reviewable commits/PRs.
 - Do not merge, deploy, publish, or perform destructive shared-history actions unless explicitly authorized.
+
+## UI Gate
+
+This project ships user-facing web UI. User-facing UI work is governed by the
+Global UI / Design Completion Gate; UI-affecting work may not reach
+PASS/DONE without `UI_GATE=PASS`. Build/unit/E2E PASS alone or "looks okay
+from source code" is not sufficient; web UI requires real-browser validation
+(desktop and mobile viewports, critical flows, console errors, failed network
+requests, layout/responsive behavior) with evidence. If no appropriate
+installed UI/UX/design skill is available, set `UI_GATE=BLOCKED` and record
+the missing dependency instead of silently skipping.

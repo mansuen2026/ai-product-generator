@@ -146,3 +146,13 @@ GitHub is the cross-machine source of truth.
 New repositories should inherit the user-level Codex control layer and receive only a thin repository bootstrap: project `AGENTS.md`, this control contract (or its current successor), task/PR templates, and project-specific validation rules.
 
 Do not copy or reinstall machine-wide tools, MCP servers, or user-level skills into every repository unless the repository truly requires a pinned local dependency.
+
+## 12. UI Gate
+
+User-facing UI work is governed by the Global UI / Design Completion Gate in
+the user-level global `AGENTS.md`. UI-affecting work may not reach
+`PASS`/`DONE` without `UI_GATE=PASS`. Build/unit/API/E2E PASS alone or "looks
+okay from source code" is not sufficient; web UI requires real-browser
+validation with evidence. If no appropriate installed UI/UX/design skill is
+available, set `UI_GATE=BLOCKED` and record the missing dependency instead of
+silently skipping.
